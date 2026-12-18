@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAMPUSBITE — Smart Campus Food Network</title>
+  <meta
+    name="description"
+    content="CAMPUSBITE helps Indian college students discover affordable meals, coordinate smart campus group orders, unlock campus deals, and track monthly food expenses."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="CampusBite Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#EA580C" />
+            <path d="M7 11.5H17C17 14.8137 14.7614 17.5 12 17.5C9.23858 17.5 7 14.8137 7 11.5Z" fill="#FAF7F2" />
+            <path d="M9 8.5C9 7.67157 9.67157 7 10.5 7H13.5C14.3284 7 15 7.67157 15 8.5V9.5H9V8.5Z" fill="#FAF7F2" opacity="0.85" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">CAMPUSBITE</span>
+          <span class="brand-sub">Smart Campus Network</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link is-active" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-nav="explore">Explore Food</button>
+        <button type="button" class="nav-link" data-nav="group-orders">
+          Group Orders
+          <span class="nav-pill" id="nav-group-count">4</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="deals">Campus Deals</button>
+        <button type="button" class="nav-link" data-nav="dashboard">Dashboard</button>
+        <button type="button" class="nav-link" data-nav="expenses">Expenses</button>
+        <button type="button" class="nav-link" data-nav="assistant">Food Assistant</button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-outline btn-sm header-group-btn" id="header-active-group-btn" data-nav="group-orders">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="header-group-label">HOSTEL4</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="login-trigger-btn">
+          <span id="header-user-label">Login</span>
+        </button>
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="6" x2="20" y2="6" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="18" x2="20" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <button type="button" class="mobile-nav-link is-active" data-nav="home">Home</button>
+        <button type="button" class="mobile-nav-link" data-nav="explore">Explore Food</button>
+        <button type="button" class="mobile-nav-link" data-nav="group-orders">Group Orders</button>
+        <button type="button" class="mobile-nav-link" data-nav="deals">Campus Deals</button>
+        <button type="button" class="mobile-nav-link" data-nav="dashboard">Student Dashboard</button>
+        <button type="button" class="mobile-nav-link" data-nav="expenses">Expense Tracker</button>
+        <button type="button" class="mobile-nav-link" data-nav="assistant">AI Food Assistant</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         VIEW 1: LANDING PAGE (HOME)
+         ========================================================= -->
+    <section class="view-section is-active" id="view-home" aria-labelledby="hero-heading">
+      <!-- Hero -->
+      <div class="hero-band">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Swiggy Food for Thought 2.0 • Interactive Prototype</p>
+            <h1 id="hero-heading" class="hero-title">Good Food. Shared Smartly.</h1>
+            <p class="hero-description">
+              Discover affordable meals, bring your campus friends together, and make every food order count.
+            </p>
+            <div class="hero-cta-group">
+              <button type="button" class="btn btn-primary btn-lg" data-nav="explore">Explore Food</button>
+              <button type="button" class="btn btn-secondary btn-lg" data-nav="group-orders">Start a Group Order</button>
+            </div>
+            <dl class="hero-metrics">
+              <div class="hero-metric">
+                <dt>Delivery Split</dt>
+                <dd>₹48 → ₹12 / student</dd>
+              </div>
+              <div class="hero-metric">
+                <dt>Campus Combos</dt>
+                <dd>Starting at ₹75</dd>
+              </div>
+              <div class="hero-metric">
+                <dt>Group Tiers</dt>
+                <dd>Up to ₹90 off pooled baskets</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hero-visual">
+            <figure class="hero-photo-frame">
+              <img
+                src="assets/hero-thali.jpg"
+                alt="Paneer butter masala, yellow dal, jeera rice, rotis, and raita campus combo thali"
+                width="1024"
+                height="768"
+              />
+            </figure>
+
+            <!-- Compact Live Group Snapshot Card -->
+            <aside class="hero-snapshot-card" aria-label="Sample active campus group preview">
+              <div class="snapshot-header">
+                <div>
+                  <span class="snapshot-tag">Live Prototype Pool</span>
+                  <h2 class="snapshot-title" id="hero-snap-name">Hostel 4 Late Dinner</h2>
+                </div>
+                <span class="code-badge" id="hero-snap-code">HOSTEL4</span>
+              </div>
+              <div class="snapshot-stats">
+                <div>
+                  <span class="stat-label">Members</span>
+                  <strong class="stat-val" id="hero-snap-members">4 students</strong>
+                </div>
+                <div>
+                  <span class="stat-label">Combined Basket</span>
+                  <strong class="stat-val" id="hero-snap-total">₹530</strong>
+                </div>
+                <div>
+                  <span class="stat-label">Your Delivery</span>
+                  <strong class="stat-val text-green" id="hero-snap-delivery">₹12 (saved ₹36)</strong>
+                </div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm btn-full" data-nav="group-orders">
+                Open Group Workspace
+              </button>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- Popular Food Categories -->
+      <section class="section-block" aria-labelledby="categories-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-eyebrow">Curated for Student Budgets</p>
+              <h2 id="categories-heading" class="section-title">Popular Campus Categories</h2>
+            </div>
+            <button type="button" class="text-link-btn" data-nav="explore">Browse full menu →</button>
+          </div>
+          <div class="category-grid" id="home-categories-grid">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- How CAMPUSBITE Works -->
+      <section class="section-block section-tinted" aria-labelledby="how-heading">
+        <div class="container">
+          <div class="section-header-stack">
+            <p class="section-eyebrow">Smart Campus Group Ordering</p>
+            <h2 id="how-heading" class="section-title">How CAMPUSBITE Works</h2>
+            <p class="section-subtitle">
+              Designed around how Indian hostel corridors, study rooms, and campus canteens actually order together.
+            </p>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-index">01</span>
+              <h3>Start or Join a Drop</h3>
+              <p>
+                Pick a campus drop point like Hostel Block C Gate or Main Library Porch and generate a shareable 6-character invitation code.
+              </p>
+            </article>
+            <article class="step-card">
+              <span class="step-index">02</span>
+              <h3>Pool Meals Independently</h3>
+              <p>
+                Friends join with the code, browse budget-checked meals, add items to their own slot, and manage or remove only what they added.
+              </p>
+            </article>
+            <article class="step-card">
+              <span class="step-index">03</span>
+              <h3>Split Delivery &amp; Track Spend</h3>
+              <p>
+                Delivery and packaging fees divide automatically across members, group discounts unlock on higher baskets, and shares log to your monthly budget.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Campus Deals -->
+      <section class="section-block" aria-labelledby="home-deals-heading">
+        <div class="container">
+          <div class="section-header-row">
+            <div>
+              <p class="section-eyebrow">Demonstration Offers</p>
+              <h2 id="home-deals-heading" class="section-title">Featured Campus Deals</h2>
+            </div>
+            <button type="button" class="text-link-btn" data-nav="deals">View all deals →</button>
+          </div>
+          <div class="deals-grid" id="home-deals-grid">
+            <!-- Populated by script.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Why CampusBite? Hackathon Presentation Section -->
+      <section class="section-block section-tinted" id="why-campusbite" aria-labelledby="why-heading">
+        <div class="container">
+          <div class="why-layout">
+            <div class="why-intro">
+              <p class="section-eyebrow">Hackathon Product Thesis</p>
+              <h2 id="why-heading" class="section-title">Why CampusBite?</h2>
+              <p class="why-lead">
+                For most college students, a ₹110 meal quickly becomes ₹165 after delivery, platform, and packaging fees — making solo delivery unsustainable for everyday eating.
+              </p>
+              <div class="why-callout">
+                <strong>Prototype Transparency</strong>
+                <p>
+                  CAMPUSBITE is an independent student hackathon prototype built for Swiggy Food for Thought 2.0. It does not claim any live Swiggy partnership, API integration, or real-world order fulfillment.
+                </p>
+              </div>
+            </div>
+
+            <div class="why-pillars">
+              <article class="pillar-card">
+                <h3>1. The Student Affordability Gap</h3>
+                <p>
+                  Small single-dish orders suffer high fixed fee overhead (30–45% of meal price) and miss minimum-order thresholds for discounts.
+                </p>
+              </article>
+              <article class="pillar-card">
+                <h3>2. Smart Campus Group Ordering</h3>
+                <p>
+                  Hostel and library peers pool orders via an instant code to a single drop point, turning ₹48 fixed fees into ₹10–₹15 per student.
+                </p>
+              </article>
+              <article class="pillar-card">
+                <h3>3. Strategic Value for Swiggy</h3>
+                <p>
+                  Higher average order value (AOV), consolidated rider drop-offs at campus gates, lower delivery cost per meal, and stronger habitual student retention.
+                </p>
+              </article>
+              <article class="pillar-card">
+                <h3>4. Campus-to-Campus Scalability</h3>
+                <p>
+                  Repeatable drop-point templates (Hostel Blocks, Academic Quads, Libraries) allow rapid rollout across IITs, NITs, and metro college clusters.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- =========================================================
+         VIEW 2: STUDENT DASHBOARD
+         ========================================================= -->
+    <section class="view-section" id="view-dashboard" aria-labelledby="dashboard-heading" hidden>
+      <div class="container view-container">
+        <div class="view-header-row">
+          <div>
+            <p class="section-eyebrow">Personalized Student Workspace</p>
+            <h1 id="dashboard-heading" class="view-title">Welcome back, <span id="dash-student-name">Aarav Sharma</span></h1>
+            <p class="view-subtitle" id="dash-student-meta">Hostel Block C • Daily Target ₹180 • Veg &amp; Non-Veg</p>
+          </div>
+          <div class="view-header-actions">
+            <button type="button" class="btn btn-outline" id="dash-switch-user-btn">Switch Profile</button>
+            <button type="button" class="btn btn-primary" data-nav="group-orders">Start Group Order</button>
+          </div>
+        </div>
+
+        <!-- Budget KPI Row -->
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Daily Food Budget</span>
+            <strong class="kpi-value" id="dash-daily-budget">₹180</strong>
+            <span class="kpi-note" id="dash-today-spent">Today's spend: ₹0</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Monthly Spending</span>
+            <strong class="kpi-value" id="dash-monthly-spent">₹0</strong>
+            <span class="kpi-note" id="dash-monthly-cap">Out of ₹4,500 monthly budget</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Remaining Monthly Budget</span>
+            <strong class="kpi-value text-green" id="dash-remaining-budget">₹0</strong>
+            <span class="kpi-note" id="dash-budget-status">On track for the month</span>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <!-- Left Column: Active Group Orders + Recent Orders -->
+          <div class="dashboard-main-col">
+            <section class="panel-card" aria-labelledby="dash-groups-heading">
+              <div class="panel-header">
+                <h2 id="dash-groups-heading">Active Group Orders</h2>
+                <button type="button" class="text-link-btn" data-nav="group-orders">Manage all →</button>
+              </div>
+              <div id="dash-active-groups" class="stack-list">
+                <!-- Populated by script.js -->
+              </div>
+            </section>
+
+            <section class="panel-card" aria-labelledby="dash-recent-heading">
+              <div class="panel-header">
+                <h2 id="dash-recent-heading">Recent Orders</h2>
+                <button type="button" class="text-link-btn" data-nav="expenses">View expense log →</button>
+              </div>
+              <div id="dash-recent-orders" class="stack-list">
+                <!-- Populated by script.js -->
+              </div>
+            </section>
+          </div>
+
+          <!-- Right Column: Recommended Meals -->
+          <aside class="panel-card" aria-labelledby="dash-rec-heading">
+            <div class="panel-header">
+              <div>
+                <h2 id="dash-rec-heading">Recommended for Your Budget</h2>
+                <p class="panel-sub" id="dash-rec-sub">Curated under your daily target</p>
+              </div>
+            </div>
+            <div id="dash-recommended-meals" class="stack-list">
+              <!-- Populated by script.js -->
+            </div>
+            <button type="button" class="btn btn-outline btn-full mt-16" data-nav="assistant">
+              Open Smart Food Assistant
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 3: SMART FOOD FINDER (EXPLORE FOOD)
+         ========================================================= -->
+    <section class="view-section" id="view-explore" aria-labelledby="explore-heading" hidden>
+      <div class="container view-container">
+        <div class="view-header-row">
+          <div>
+            <p class="section-eyebrow">Budget-First Discovery</p>
+            <h1 id="explore-heading" class="view-title">Smart Food Finder</h1>
+            <p class="view-subtitle">
+              Filter affordable campus meals by budget, dietary preference, and category, then add straight to a group order.
+            </p>
+          </div>
+          <div class="active-target-pill">
+            <span>Adding to Group:</span>
+            <strong id="explore-target-group">HOSTEL4</strong>
+            <button type="button" class="text-link-btn" data-nav="group-orders">Switch</button>
+          </div>
+        </div>
+
+        <!-- Filters Panel -->
+        <div class="filter-bar panel-card" role="region" aria-label="Food filters">
+          <div class="filter-top-row">
+            <div class="search-field">
+              <label for="food-search-input" class="sr-only">Search food items or restaurants</label>
+              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="food-search-input"
+                placeholder="Search dosa, thali, biryani, restaurant..."
+                autocomplete="off"
+              />
+            </div>
+
+            <div class="filter-control">
+              <label for="food-category-select">Category</label>
+              <select id="food-category-select">
+                <option value="all">All Categories</option>
+                <option value="Combos & Thalis">Combos &amp; Thalis</option>
+                <option value="Biryani & Bowls">Biryani &amp; Bowls</option>
+                <option value="South Indian">South Indian</option>
+                <option value="Rolls & Street Food">Rolls &amp; Street Food</option>
+                <option value="Breakfast & Snacks">Breakfast &amp; Snacks</option>
+              </select>
+            </div>
+
+            <div class="filter-control">
+              <label for="food-sort-select">Sort By</label>
+              <select id="food-sort-select">
+                <option value="recommended">Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-bottom-row">
+            <div class="diet-toggle" role="group" aria-label="Dietary preference">
+              <button type="button" class="chip-btn is-active" data-diet="all">All</button>
+              <button type="button" class="chip-btn" data-diet="veg">
+                <span class="veg-mark veg" aria-hidden="true"></span>Veg Only
+              </button>
+              <button type="button" class="chip-btn" data-diet="non-veg">
+                <span class="veg-mark non-veg" aria-hidden="true"></span>Non-Veg
+              </button>
+            </div>
+
+            <div class="price-bracket-group" role="group" aria-label="Quick price filter">
+              <button type="button" class="chip-btn is-active" data-price-range="all">Any Price</button>
+              <button type="button" class="chip-btn" data-price-range="under-100">Under ₹100</button>
+              <button type="button" class="chip-btn" data-price-range="100-150">₹100 – ₹150</button>
+              <button type="button" class="chip-btn" data-price-range="above-150">Above ₹150</button>
+            </div>
+
+            <div class="budget-slider-wrap">
+              <label for="food-budget-range">
+                Max Budget: <strong id="food-budget-output">₹250</strong>
+              </label>
+              <input type="range" id="food-budget-range" min="60" max="250" step="10" value="250" />
+            </div>
+          </div>
+        </div>
+
+        <div class="results-meta-row">
+          <p id="food-results-count">Showing 11 dishes</p>
+          <button type="button" class="text-link-btn" id="reset-food-filters-btn">Reset all filters</button>
+        </div>
+
+        <div class="food-grid" id="food-catalog-grid">
+          <!-- Populated by script.js -->
+        </div>
+
+        <div class="empty-state" id="food-empty-state" hidden>
+          <h3>No meals match your current filters</h3>
+          <p>Try raising your maximum budget or switching dietary preferences to see more campus options.</p>
+          <button type="button" class="btn btn-primary" id="empty-reset-filters-btn">Show All Meals</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 4: SMART GROUP ORDERING (MAIN FEATURE)
+         ========================================================= -->
+    <section class="view-section" id="view-group-orders" aria-labelledby="group-heading" hidden>
+      <div class="container view-container">
+        <div class="view-header-row">
+          <div>
+            <p class="section-eyebrow">Core Innovation</p>
+            <h1 id="group-heading" class="view-title">Smart Campus Group Ordering</h1>
+            <p class="view-subtitle">
+              Pool meals with hostelmates or study groups, divide delivery fees fairly, and unlock combined basket savings.
+            </p>
+          </div>
+        </div>
+
+        <!-- Prototype Disclaimer -->
+        <div class="notice-banner" role="note">
+          <div class="notice-content">
+            <strong>Simulated Prototype Mode</strong>
+            <span>
+              All group invitation codes, member carts, fee splits, and order statuses run locally via browser LocalStorage for hackathon demonstration — not a live Swiggy ordering or payment integration.
+            </span>
+          </div>
+        </div>
+
+        <!-- Judge Demonstration Controls -->
+        <div class="demo-bar panel-card">
+          <div class="demo-bar-text">
+            <strong>Judge Demonstration Mode</strong>
+            <span>Test multi-student ordering instantly without needing multiple devices.</span>
+          </div>
+          <div class="demo-bar-actions">
+            <button type="button" class="btn btn-outline btn-sm" id="demo-load-hostel-btn">Load Demo Group (HOSTEL4)</button>
+            <button type="button" class="btn btn-outline btn-sm" id="demo-simulate-friend-btn">+ Simulate Friend Joining</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="demo-reset-groups-btn">Reset Demo Data</button>
+          </div>
+        </div>
+
+        <!-- Create & Join Cards -->
+        <div class="group-setup-grid">
+          <!-- Create Group Order -->
+          <form class="panel-card form-card" id="create-group-form" novalidate>
+            <div class="panel-header">
+              <h2>Create a Group Order</h2>
+              <span class="tag-subtle">Generates Invitation Code</span>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label for="create-group-name">Group Order Name</label>
+                <input
+                  type="text"
+                  id="create-group-name"
+                  placeholder="e.g. Block B Late Study Dinner"
+                  required
+                  maxlength="50"
+                />
+              </div>
+              <div class="form-field">
+                <label for="create-group-host">Your Name (Host)</label>
+                <input type="text" id="create-group-host" placeholder="e.g. Aarav" required maxlength="30" />
+              </div>
+              <div class="form-field">
+                <label for="create-group-drop">Campus Drop Point</label>
+                <select id="create-group-drop">
+                  <option value="Hostel Block C Gate">Hostel Block C Gate</option>
+                  <option value="Main Library Porch">Main Library Porch</option>
+                  <option value="Academic Block B">Academic Block B</option>
+                  <option value="Girls Hostel 2 Reception">Girls Hostel 2 Reception</option>
+                  <option value="Campus Main Gate">Campus Main Gate</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="create-group-time">Target Order Window</label>
+                <select id="create-group-time">
+                  <option value="In 20 mins">In 20 mins</option>
+                  <option value="1:15 PM Lunch">1:15 PM Lunch</option>
+                  <option value="8:30 PM Dinner">8:30 PM Dinner</option>
+                  <option value="10:45 PM Night Canteen">10:45 PM Night Canteen</option>
+                </select>
+              </div>
+            </div>
+            <p class="form-error" id="create-group-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary btn-full">Create Group &amp; Generate Code</button>
+          </form>
+
+          <!-- Join Existing Group -->
+          <form class="panel-card form-card" id="join-group-form" novalidate>
+            <div class="panel-header">
+              <h2>Join an Existing Group</h2>
+              <span class="tag-subtle">Enter Invite Code</span>
+            </div>
+            <div class="form-field">
+              <label for="join-group-code">Invitation Code</label>
+              <input
+                type="text"
+                id="join-group-code"
+                placeholder="e.g. HOSTEL4 or LIB202"
+                required
+                maxlength="12"
+                style="text-transform: uppercase;"
+              />
+            </div>
+            <div class="quick-codes-row">
+              <span>Try sample codes:</span>
+              <button type="button" class="mini-code-chip" data-sample-code="HOSTEL4">HOSTEL4</button>
+              <button type="button" class="mini-code-chip" data-sample-code="LIB202">LIB202</button>
+            </div>
+            <div class="form-field">
+              <label for="join-student-name">Your Student Name</label>
+              <input type="text" id="join-student-name" placeholder="e.g. Kabir" required maxlength="30" />
+            </div>
+            <p class="form-error" id="join-group-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-secondary btn-full">Join Group Order</button>
+          </form>
+        </div>
+
+        <!-- Group Switcher Tabs -->
+        <div class="group-tabs-bar" id="group-tabs-bar" aria-label="Your active group orders">
+          <!-- Populated by script.js -->
+        </div>
+
+        <!-- Active Group Workspace -->
+        <div class="group-workspace" id="group-workspace">
+          <!-- Group Header Info -->
+          <div class="panel-card group-header-card">
+            <div class="group-header-top">
+              <div>
+                <div class="group-title-line">
+                  <h2 id="active-group-title">Hostel 4 Late Dinner</h2>
+                  <span class="status-badge" id="active-group-status">Collecting Orders</span>
+                </div>
+                <p class="group-meta-line" id="active-group-meta">
+                  Drop Point: Hostel Block C Gate • Host: Aarav Sharma • Target: 8:30 PM Dinner
+                </p>
+              </div>
+              <div class="invite-box">
+                <span class="invite-label">Invite Code</span>
+                <div class="invite-code-row">
+                  <strong class="invite-code" id="active-group-code">HOSTEL4</strong>
+                  <button type="button" class="btn btn-outline btn-sm" id="copy-group-code-btn">Copy</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Order Lifecycle Stepper -->
+            <div class="order-lifecycle" id="order-lifecycle">
+              <!-- Populated by script.js -->
+            </div>
+
+            <!-- Acting As Member Switcher -->
+            <div class="acting-as-bar">
+              <div class="acting-as-info">
+                <label for="acting-member-select">Acting as student:</label>
+                <select id="acting-member-select"></select>
+              </div>
+              <span class="acting-as-hint">
+                You can add dishes as this member and remove <strong>only their own items</strong>.
+              </span>
+            </div>
+          </div>
+
+          <!-- 2-Column Workspace: Members & Items + Summary -->
+          <div class="group-body-grid">
+            <div class="group-members-col">
+              <!-- Quick Add Item to Active Group -->
+              <div class="panel-card quick-add-card">
+                <div class="panel-header">
+                  <h3>Add a Dish as <span id="quick-add-member-name">Aarav Sharma</span></h3>
+                  <button type="button" class="text-link-btn" data-nav="explore">Full Smart Food Finder →</button>
+                </div>
+                <form id="group-quick-add-form" class="quick-add-form">
+                  <div class="form-field flex-grow">
+                    <label for="quick-add-dish-select" class="sr-only">Choose dish</label>
+                    <select id="quick-add-dish-select"></select>
+                  </div>
+                  <div class="form-field qty-field">
+                    <label for="quick-add-qty" class="sr-only">Quantity</label>
+                    <input type="number" id="quick-add-qty" min="1" max="5" value="1" />
+                  </div>
+                  <button type="submit" class="btn btn-primary" id="quick-add-submit-btn">Add to Group</button>
+                </form>
+              </div>
+
+              <!-- Group Members List -->
+              <div class="panel-card">
+                <div class="panel-header">
+                  <h3>Group Members &amp; Individual Shares (<span id="group-member-count">4</span>)</h3>
+                </div>
+                <div id="group-members-list" class="members-stack">
+                  <!-- Populated by script.js -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Sticky Group Order Summary -->
+            <aside class="panel-card group-summary-card" aria-labelledby="group-summary-heading">
+              <h3 id="group-summary-heading">Group Order Summary</h3>
+              <div class="summary-rows" id="group-summary-rows">
+                <!-- Populated by script.js -->
+              </div>
+
+              <div class="savings-box" id="group-savings-box">
+                <!-- Populated by script.js -->
+              </div>
+
+              <div class="summary-actions">
+                <button type="button" class="btn btn-primary btn-full" id="place-group-order-btn">
+                  Lock &amp; Place Simulated Order
+                </button>
+                <button type="button" class="btn btn-outline btn-full" id="log-my-share-btn">
+                  Log My Share to Expense Tracker
+                </button>
+              </div>
+              <p class="summary-footnote" id="group-action-feedback" role="status"></p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 5: CAMPUS DEALS
+         ========================================================= -->
+    <section class="view-section" id="view-deals" aria-labelledby="deals-heading" hidden>
+      <div class="container view-container">
+        <div class="view-header-row">
+          <div>
+            <p class="section-eyebrow">Student Pricing &amp; Group Tiers</p>
+            <h1 id="deals-heading" class="view-title">Campus Deals &amp; Combos</h1>
+            <p class="view-subtitle">
+              Sample student-focused combos, lunch deals, and pooled group discounts built for campus affordability.
+            </p>
+          </div>
+        </div>
+
+        <div class="notice-banner" role="note">
+          <div class="notice-content">
+            <strong>Demonstration Data</strong>
+            <span>
+              The offers below are sample prototype deals illustrating how campus restaurants and group pools could structure student savings.
+            </span>
+          </div>
+        </div>
+
+        <div class="filter-pills-row" id="deals-filter-pills" role="group" aria-label="Filter deals by category">
+          <button type="button" class="chip-btn is-active" data-deal-cat="all">All Offers</button>
+          <button type="button" class="chip-btn" data-deal-cat="Student Meal Combos">Student Meal Combos</button>
+          <button type="button" class="chip-btn" data-deal-cat="Affordable Lunch">Affordable Lunch Options</button>
+          <button type="button" class="chip-btn" data-deal-cat="Group-Order Deals">Group-Order Deals</button>
+          <button type="button" class="chip-btn" data-deal-cat="Restaurant Offers">Restaurant Offers</button>
+        </div>
+
+        <div class="deals-grid" id="deals-catalog-grid">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 6: FOOD EXPENSE TRACKER
+         ========================================================= -->
+    <section class="view-section" id="view-expenses" aria-labelledby="expenses-heading" hidden>
+      <div class="container view-container">
+        <div class="view-header-row">
+          <div>
+            <p class="section-eyebrow">Personal Hostel &amp; Order Ledger</p>
+            <h1 id="expenses-heading" class="view-title">Food Expense Tracker</h1>
+            <p class="view-subtitle">
+              Track daily canteens, group order shares, and monthly pocket-money budgets in one place.
+            </p>
+          </div>
+        </div>
+
+        <!-- Expense KPIs -->
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Today's Spending</span>
+            <strong class="kpi-value" id="exp-daily-spent">₹0</strong>
+            <span class="kpi-note" id="exp-daily-target-note">Daily reference: ₹180</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Monthly Spending</span>
+            <strong class="kpi-value" id="exp-monthly-spent">₹0</strong>
+            <span class="kpi-note" id="exp-entry-count">0 recorded meals</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Remaining Monthly Budget</span>
+            <strong class="kpi-value text-green" id="exp-remaining-budget">₹0</strong>
+            <span class="kpi-note" id="exp-budget-pct">0% utilized</span>
+          </article>
+        </div>
+
+        <!-- Budget Progress Bar -->
+        <div class="panel-card budget-progress-card">
+          <div class="budget-progress-top">
+            <span>Monthly Budget Utilization (<strong id="exp-budget-display">₹4,500</strong>)</span>
+            <span id="exp-progress-label">0% used</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="exp-progress-track">
+            <div class="progress-fill" id="exp-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="expenses-grid">
+          <!-- Left Forms -->
+          <div class="expenses-forms-col">
+            <form class="panel-card form-card" id="set-budget-form" novalidate>
+              <h2>Set Monthly Budget</h2>
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="monthly-budget-input">Monthly Budget (₹)</label>
+                  <input type="number" id="monthly-budget-input" min="500" max="50000" step="100" required />
+                </div>
+                <div class="form-field">
+                  <label for="daily-budget-input">Daily Target (₹)</label>
+                  <input type="number" id="daily-budget-input" min="50" max="2000" step="10" required />
+                </div>
+              </div>
+              <p class="form-error" id="budget-form-error" role="alert" hidden></p>
+              <button type="submit" class="btn btn-outline btn-full">Update Budget Targets</button>
+            </form>
+
+            <form class="panel-card form-card" id="add-expense-form" novalidate>
+              <h2>Add Food Expense</h2>
+              <div class="form-field">
+                <label for="expense-title-input">Meal or Order Description</label>
+                <input type="text" id="expense-title-input" placeholder="e.g. Hostel Veg Thali or Group Share" required maxlength="60" />
+              </div>
+              <div class="form-grid-2">
+                <div class="form-field">
+                  <label for="expense-amount-input">Amount (₹)</label>
+                  <input type="number" id="expense-amount-input" min="1" max="10000" step="1" placeholder="110" required />
+                </div>
+                <div class="form-field">
+                  <label for="expense-category-select">Category</label>
+                  <select id="expense-category-select">
+                    <option value="Group Order">Group Order</option>
+                    <option value="Solo Delivery">Solo Delivery</option>
+                    <option value="Campus Canteen">Campus Canteen</option>
+                    <option value="Chai & Snacks">Chai &amp; Snacks</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="expense-date-input">Date</label>
+                <input type="date" id="expense-date-input" required />
+              </div>
+              <p class="form-error" id="expense-form-error" role="alert" hidden></p>
+              <button type="submit" class="btn btn-primary btn-full">Add Expense</button>
+            </form>
+          </div>
+
+          <!-- Right Spending History -->
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>Spending History</h2>
+              <div class="history-filter">
+                <label for="expense-filter-select" class="sr-only">Filter expenses by category</label>
+                <select id="expense-filter-select">
+                  <option value="all">All Categories</option>
+                  <option value="Group Order">Group Order</option>
+                  <option value="Solo Delivery">Solo Delivery</option>
+                  <option value="Campus Canteen">Campus Canteen</option>
+                  <option value="Chai & Snacks">Chai &amp; Snacks</option>
+                </select>
+              </div>
+            </div>
+            <div id="expense-history-list" class="expense-list">
+              <!-- Populated by script.js -->
+            </div>
+            <div class="empty-state" id="expense-empty-state" hidden>
+              <h3>No expenses logged yet</h3>
+              <p>Add a canteen meal or log your share from a Group Order to start tracking your monthly budget.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         VIEW 7: AI FOOD ASSISTANT (RULE-BASED PROTOTYPE)
+         ========================================================= -->
+    <section class="view-section" id="view-assistant" aria-labelledby="assistant-heading" hidden>
+      <div class="container view-container">
+        <div class="view-header-row">
+          <div>
+            <p class="section-eyebrow">Rule-Based Recommendation Engine</p>
+            <h1 id="assistant-heading" class="view-title">Smart Food Assistant</h1>
+            <p class="view-subtitle">
+              Tell us your budget and preference to get transparent, budget-fit meal suggestions with clear explanations.
+            </p>
+          </div>
+        </div>
+
+        <div class="notice-banner" role="note">
+          <div class="notice-content">
+            <strong>Prototype Recommendation Engine</strong>
+            <span>
+              Powered by deterministic local scoring rules across meal price, dietary match, satiety, and group-splitting fit — no external AI API is used.
+            </span>
+          </div>
+        </div>
+
+        <div class="assistant-grid">
+          <form class="panel-card form-card" id="assistant-form" novalidate>
+            <h2>Your Meal Criteria</h2>
+
+            <div class="form-field">
+              <label for="assistant-budget-input">Your Meal Budget (₹)</label>
+              <input type="number" id="assistant-budget-input" min="50" max="500" value="130" required />
+              <div class="quick-budget-chips">
+                <button type="button" class="mini-code-chip" data-assistant-budget="85">₹85</button>
+                <button type="button" class="mini-code-chip" data-assistant-budget="120">₹120</button>
+                <button type="button" class="mini-code-chip" data-assistant-budget="160">₹160</button>
+                <button type="button" class="mini-code-chip" data-assistant-budget="220">₹220</button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>Dietary Preference</label>
+              <div class="diet-toggle" id="assistant-diet-group" role="group" aria-label="Assistant dietary preference">
+                <button type="button" class="chip-btn is-active" data-assistant-diet="all">Any</button>
+                <button type="button" class="chip-btn" data-assistant-diet="veg">Veg Only</button>
+                <button type="button" class="chip-btn" data-assistant-diet="non-veg">Non-Veg</button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="assistant-goal-select">What are you in the mood for?</label>
+              <select id="assistant-goal-select">
+                <option value="filling">Filling Everyday Meal (Best Value)</option>
+                <option value="quick">Quick Snack / Study Break</option>
+                <option value="protein">High-Protein Bowl or Roll</option>
+                <option value="group">Best for Group Order Splitting</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="assistant-time-select">Meal Time</label>
+              <select id="assistant-time-select">
+                <option value="lunch">Afternoon Lunch</option>
+                <option value="dinner">Hostel Dinner</option>
+                <option value="breakfast">Morning Breakfast</option>
+                <option value="latenight">Late-Night Study Session</option>
+              </select>
+            </div>
+
+            <p class="form-error" id="assistant-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-primary btn-full">Recommend Best Meals</button>
+          </form>
+
+          <div class="assistant-results-col">
+            <div class="panel-card">
+              <div class="panel-header">
+                <h2>Top Recommendations</h2>
+                <span class="tag-subtle" id="assistant-summary-tag">Budget ₹130 • Any</span>
+              </div>
+              <div id="assistant-results-list" class="assistant-cards">
+                <!-- Populated by script.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name-footer">CAMPUSBITE</div>
+        <p class="footer-tagline">Better Food. Lower Cost. Smarter Campus.</p>
+        <p class="footer-desc">
+          Built for the Swiggy Food for Thought 2.0 Hackathon. A frontend-only interactive concept demonstrating smart campus group ordering, student meal discovery, and budget tracking using HTML5, CSS3, Vanilla JS, and LocalStorage.
+        </p>
+      </div>
+      <div class="footer-links-col">
+        <h3>Platform</h3>
+        <button type="button" data-nav="home">Home</button>
+        <button type="button" data-nav="explore">Smart Food Finder</button>
+        <button type="button" data-nav="group-orders">Group Ordering</button>
+        <button type="button" data-nav="deals">Campus Deals</button>
+      </div>
+      <div class="footer-links-col">
+        <h3>Student Tools</h3>
+        <button type="button" data-nav="dashboard">Student Dashboard</button>
+        <button type="button" data-nav="expenses">Food Expense Tracker</button>
+        <button type="button" data-nav="assistant">AI Food Assistant</button>
+        <button type="button" id="footer-reset-all-btn">Reset All Prototype Data</button>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>Swiggy Food for Thought 2.0 • Simulated Product Prototype (No live Swiggy integration or backend)</p>
+      <p>Ready for GitHub Pages static deployment</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       LOGIN / STUDENT PROFILE MODAL
+       ========================================================= -->
+  <div class="modal-backdrop" id="login-modal" hidden role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <p class="section-eyebrow">Simulated Campus Session</p>
+          <h2 id="login-modal-title">Student Profile &amp; Login</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="close-login-modal-btn" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-intro">Quick-switch a sample student account or sign in with your own campus profile (saved locally).</p>
+
+        <div class="preset-profiles" id="preset-profiles-list">
+          <!-- Populated by script.js -->
+        </div>
+
+        <form id="custom-login-form" class="custom-login-form" novalidate>
+          <h3>Or Sign In With Custom Details</h3>
+          <div class="form-grid-2">
+            <div class="form-field">
+              <label for="login-name-input">Student Name</label>
+              <input type="text" id="login-name-input" placeholder="e.g. Ananya Verma" required maxlength="35" />
+            </div>
+            <div class="form-field">
+              <label for="login-hostel-input">Hostel / Campus Zone</label>
+              <input type="text" id="login-hostel-input" placeholder="e.g. Hostel Block A" required maxlength="40" />
+            </div>
+            <div class="form-field">
+              <label for="login-daily-budget">Daily Budget (₹)</label>
+              <input type="number" id="login-daily-budget" min="60" max="1500" value="180" required />
+            </div>
+            <div class="form-field">
+              <label for="login-diet-select">Dietary Preference</label>
+              <select id="login-diet-select">
+                <option value="all">Veg &amp; Non-Veg</option>
+                <option value="veg">Veg Only</option>
+                <option value="non-veg">Non-Veg Preferred</option>
+              </select>
+            </div>
+          </div>
+          <p class="form-error" id="login-form-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary btn-full">Save &amp; Continue</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast-notification" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
